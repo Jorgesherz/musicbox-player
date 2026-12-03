@@ -1,0 +1,54 @@
+# Copia este archivo a `config.toml` y ajusta lo que necesites.
+# Todos los valores son opcionales: si falta algo se usa el valor mostrado.
+
+[schedule]
+# Ventana diaria de reproducción (hora local del equipo).
+start = "08:30"
+end = "22:00"
+# Días activos: 0=lunes … 6=domingo. También acepta nombres:
+# days = ["lun", "mar", "mie", "jue", "vie"]
+days = [0, 1, 2, 3, 4, 5, 6]
+# true  -> cada mañana baraja la biblioteca y empieza de cero.
+# false -> continúa por donde se quedó el día anterior.
+restart_daily = true
+
+[player]
+volume = 65          # volumen de referencia (0-100)
+fade_seconds = 20    # fundido de entrada y salida al abrir/cerrar la ventana
+shuffle = true       # orden aleatorio de la cola
+
+[audio]
+# Vacío = dispositivo por defecto.
+# Raspberry Pi (ejemplos):
+#   audio_device = "alsa/hdmi:CARD=vc4hdmi0,DEV=0"      # HDMI 0
+#   audio_device = "alsa/plughw:CARD=Headphones,DEV=0"  # jack 3,5 mm
+#   audio_device = "alsa/plughw:CARD=Device,DEV=0"      # DAC USB
+#   ao = "alsa"                                          # sin PipeWire/Pulse
+# Windows: normalmente no hace falta tocar nada (usa WASAPI).
+audio_device = ""
+
+[screen]
+# Apaga el monitor de la Pi a la hora de cierre y lo enciende al abrir.
+# Requiere vcgencmd (viene con Raspberry Pi OS). false por defecto.
+power = false
+
+[desktop]
+# Abrir la app automáticamente al iniciar sesión.
+autostart = true
+
+[server]
+host = "0.0.0.0"   # 0.0.0.0 = accesible también desde el móvil en la misma red
+port = 8080
+# PIN para la interfaz web. Sin PIN, la web no arranca.
+pin = ""
+
+[paths]
+music_dir = "music"            # relativo a la carpeta de la app
+cache_file = "var/library.json"
+log_file = "var/musicbox.log"
+mpv_socket = "var/mpv.sock"    # solo Linux/macOS
+mpv_pipe = "musicbox-mpv"      # solo Windows (named pipe)
+mpv_path = ""                  # ruta a mpv si no está en el PATH
+
+[log]
+level = "INFO"

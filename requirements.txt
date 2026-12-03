@@ -1,0 +1,4 @@
+mutagen>=1.47,<2
+Pillow>=10,<12
+pystray>=0.19,<1
+pynput>=1.7,<2

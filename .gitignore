@@ -1,0 +1,17 @@
+# MusicBox
+# Archivos locales del usuario
+music/
+var/
+config.toml
+.venv/
+__pycache__/
+*.pyc
+*.log
+# Artefactos de compilación
+MusicBox
+MusicBox.exe
+_internal/
+*.AppImage
+*.spec
+build/
+dist/

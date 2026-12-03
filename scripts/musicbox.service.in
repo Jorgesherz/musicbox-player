@@ -1,0 +1,16 @@
+[Unit]
+Description=MusicBox - reproductor de música programado
+After=pipewire.service pipewire-pulse.service wireplumber.service sound.target network.target
+
+[Service]
+Type=simple
+WorkingDirectory=@APP_DIR@
+ExecStart=@APP_DIR@/.venv/bin/python @APP_DIR@/run.py
+Restart=on-failure
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+# Deja CPU libre al resto del sistema.
+Nice=5
+
+[Install]
+WantedBy=default.target
