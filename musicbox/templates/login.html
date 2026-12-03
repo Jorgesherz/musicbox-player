@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0d0c">
+<title>MusicBox · acceso</title>
+<style>
+  :root { --bg:#0a0c0b; --panel:#121614; --panel2:#1a201d; --line:#26302b;
+          --text:#ecf2ec; --muted:#8ba095; --accent:#f0b429; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: radial-gradient(900px 600px at 20% 0%, #17281f 0%, transparent 60%), var(--bg);
+    color: var(--text); font-family: ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+    display: grid; place-items: center; padding: 20px;
+  }
+  form {
+    width: min(360px, 100%); background: var(--panel); border: 1px solid var(--line);
+    border-radius: 18px; padding: 26px; display: flex; flex-direction: column; gap: 14px;
+  }
+  h1 { margin: 0; font-size: 20px; letter-spacing: -.01em; }
+  p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+  input {
+    width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--panel2); color: var(--text); font-size: 16px; letter-spacing: .15em;
+    outline: none;
+  }
+  input:focus { border-color: var(--accent); }
+  button {
+    padding: 12px; border: 0; border-radius: 10px; background: linear-gradient(160deg, var(--accent), #d99a17);
+    color: #17130b; font-weight: 700; font-size: 14px; cursor: pointer;
+  }
+  button:active { transform: scale(.98); }
+  #msg { min-height: 18px; color: #e5534b; font-size: 13px; }
+</style>
+</head>
+<body>
+<form id="form">
+  <h1>MusicBox</h1>
+  <p>Introduce el PIN para controlar el reproductor.</p>
+  <input id="pin" type="password" inputmode="numeric" autocomplete="current-password"
+         autofocus placeholder="PIN" aria-label="PIN">
+  <button type="submit">Entrar</button>
+  <div id="msg"></div>
+</form>
+<script>
+  const form = document.getElementById("form");
+  const pin = document.getElementById("pin");
+  const msg = document.getElementById("msg");
+
+  form.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    msg.textContent = "";
+    try {
+      const res = await fetch("/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pin: pin.value })
+      });
+      if (res.ok) {
+        location.replace("/");
+        return;
+      }
+      const data = await res.json().catch(() => ({}));
+      msg.textContent = data.error || "PIN incorrecto";
+      pin.select();
+    } catch (e) {
+      msg.textContent = "No se pudo conectar";
+    }
+  });
+</script>
+</body>
+</html>

@@ -15,3 +15,11 @@ _internal/
 *.spec
 build/
 dist/
+
+# El binario de Linux se llama MusicBox y la carpeta del paquete musicbox:
+# en Windows Git ignora mayúsculas, así que re-incluimos el paquete.
+!/musicbox/
+!/musicbox/**
+# …pero no las cachés
+musicbox/__pycache__/
+*.pyc
