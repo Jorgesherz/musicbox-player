@@ -1,0 +1,78 @@
+name: build
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-22.04
+            arch: x86_64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: System dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-tk python3-venv libfuse2
+      - name: Build AppImage
+        run: bash scripts/build-linux.sh --appimage
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MusicBox-linux-${{ matrix.arch }}
+          path: MusicBox-*.AppImage
+          if-no-files-found: error
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller
+      - name: Build
+        run: >
+          pyinstaller --noconfirm --onedir --windowed --name MusicBox
+          --icon musicbox.ico
+          --add-data "musicbox.png;."
+          --add-data "config.example.toml;."
+          --add-data "musicbox/templates;musicbox/templates"
+          --distpath dist --workpath build --specpath .
+          --exclude-module unittest --exclude-module pydoc
+          windows_app.py
+      - name: Package
+        shell: pwsh
+        run: |
+          Copy-Item musicbox.ico, musicbox.png, config.example.toml dist\MusicBox\
+          Compress-Archive -Path dist\MusicBox -DestinationPath MusicBox-windows-x64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MusicBox-windows-x64
+          path: MusicBox-windows-x64.zip
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [linux, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: assets
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: assets/*
