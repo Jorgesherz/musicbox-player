@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env bash
+#!/usr/bin/env bash
 # Genera un ejecutable Ãºnico (y opcionalmente un AppImage) para Linux.
 #
 #   bash scripts/build-linux.sh              -> ./MusicBox

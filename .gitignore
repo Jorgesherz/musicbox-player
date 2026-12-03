@@ -8,7 +8,7 @@ __pycache__/
 *.pyc
 *.log
 # Artefactos de compilación
-MusicBox
+/MusicBox
 MusicBox.exe
 _internal/
 *.AppImage
