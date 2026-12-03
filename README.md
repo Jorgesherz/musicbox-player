@@ -36,6 +36,13 @@ Reproductor musical programado, con **ventana propia** en Windows y en Raspberry
 
 Todo es local: sin cuentas, sin nube, sin internet.
 
+## Descarga
+
+- **Raspberry Pi 5 (ARM64)**: [AppImage (última versión)](https://github.com/Jorgesherz/musicbox-player/releases/latest).
+  Requiere `mpv` y `libfuse2` (`sudo apt install mpv libfuse2`).
+- **Windows 11**: instalación con Python + mpv mediante `scripts\install.ps1`.
+- Código: `git clone https://github.com/Jorgesherz/musicbox-player.git`
+
 ---
 
 ## Instalación en Windows 11
